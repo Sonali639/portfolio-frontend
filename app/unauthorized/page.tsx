@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { AlertTriangle, Lock, ArrowLeft, Shield, Eye, EyeOff } from 'lucide-react';
 
-export default function UnauthorizedPage() {
+function UnauthorizedPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
@@ -165,5 +165,13 @@ export default function UnauthorizedPage() {
         ))}
       </div>
     </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<div className="text-white">Loading projects...</div>}>
+      <UnauthorizedPage />
+    </Suspense>
   );
 }
